@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DocKeeper</title><style>
+:root{--bg:#fffaf3;--c:#fff;--t:#1f2430;--m:#7a7468;--b:#eadfcf;--g:#0e7490;--gs:#ecfeff;--p:#d97706;--ps:#fff4e0;--r:#e11d48}
+[data-theme=dark]{--bg:#14110f;--c:#201b17;--t:#f5ede0;--m:#b3a590;--b:#33291f;--g:#22d3ee;--gs:#0b2a30;--p:#f59e0b;--ps:#33250f;--r:#fb7185}
+*{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}
+body{background:var(--bg);color:var(--t);padding-bottom:40px}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--c);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5}
+header img{width:44px;height:44px;border-radius:12px}header h1{font-size:17px}header small{color:var(--m);font-size:12px}
+.sp{flex:1}.ib{border:0;border-radius:10px;padding:10px 12px;background:var(--b);color:var(--t);font-size:16px}
+.chip{background:var(--ps);color:var(--p);border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700}
+main{padding:14px;display:grid;gap:14px}.card{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:18px}
+.hero{border:2px dashed var(--b);text-align:center}
+.badge{background:var(--gs);color:var(--g);border:1px solid var(--g);border-radius:12px;padding:8px;font-size:13px;font-weight:700}
+.hero h2{margin:16px 0 8px;font-size:21px;line-height:1.5}.hero p{color:var(--m);font-size:14px;line-height:1.7}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:16px;font-size:16px;font-weight:700;color:#fff;margin-top:12px}
+.bg{background:linear-gradient(90deg,#d97706,#ef4444)}.bp{background:var(--p)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st{border:1px solid var(--b);border-radius:12px;padding:14px;text-align:center;background:var(--c)}
+.st small{color:var(--m)}.st b{display:block;font-size:24px;margin-top:6px}
+.st.g{background:var(--gs);border-color:var(--g);color:var(--g)}.st.p{background:var(--ps);border-color:var(--p);color:var(--p)}
+h3{font-size:18px;margin-bottom:12px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sm{border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600}
+.sm.g{background:var(--g);color:#fff;border:0}.sm.p{background:var(--p);color:#fff;border:0}
+.pages{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.pg{min-width:210px;border:1px solid var(--b);border-radius:12px;padding:10px;background:var(--bg)}
+.pg .top{display:flex;gap:6px;align-items:center;margin-bottom:8px}.pg .top .sm{padding:6px 10px}
+.th{height:150px;border-radius:10px;background:#0003;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:8px}
+.th img{max-width:100%;max-height:150px;transition:.2s}.pg small{color:var(--m);display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+label{display:block;margin:14px 0 6px;font-weight:700;font-size:14px}
+select,input[type=text],input[type=number]{width:100%;padding:14px;border-radius:16px;border:1px solid var(--b);background:var(--bg);color:var(--t);font-size:15px}
+.seg{display:flex;gap:8px}.seg button{flex:1}.on{outline:2px solid var(--p);background:var(--ps)!important}
+input[type=range]{width:100%;accent-color:var(--p)}
+.gen{background:linear-gradient(120deg,#d97706,#be123c);color:#fff;text-align:center}
+.gen button{background:#fff;color:#111;border:0;border-radius:12px;padding:18px;width:100%;font-size:17px;font-weight:800;margin-top:14px}
+#cam{position:fixed;inset:0;background:#000;z-index:20;display:none;flex-direction:column}
+#cam video{flex:1;min-height:0;width:100%;object-fit:contain}
+#cam .bar{display:flex;justify-content:space-around;align-items:center;padding:12px;background:#0b1220;gap:6px;flex-wrap:wrap}
+.shut{width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:#f59e0b}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;background:var(--c);border-top:1px solid var(--b);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:9}
+nav button{background:none;border:0;color:var(--m);font-size:20px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 14px;border-radius:12px}nav small{font-size:11px}nav .on{color:var(--p);background:var(--ps)}
+nav .fab{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;justify-content:center;margin-top:-28px;box-shadow:0 8px 20px #f59e0b66}
+main>[data-t]{display:none}body[data-tab=home] main>[data-t=home],body[data-tab=doc] main>[data-t=doc],body[data-tab=vault] main>[data-t=vault]{display:block}body[data-tab=home] main>.grid[data-t=home]{display:grid}
+body{padding-bottom:110px}.vi{width:100%;height:120px;object-fit:cover;border-radius:10px;margin-bottom:6px}#vm{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:30}#vm img{max-width:95%;max-height:95%}
+#vl{display:grid;grid-template-columns:1fr 1fr;gap:10px}#vl .pg{min-width:0}.btn.bv{background:var(--c);color:var(--t);border:2px solid var(--p)}.pin{text-align:center;letter-spacing:8px;font-size:22px}
+</style></head><body>
+<header><img src="logo.png"><div><h1>DocKeeper</h1><small>ماسح ومستودع المستمسكات</small></div><span class=chip>🔒 مشفّر</span><span class=sp></span><button class=ib id=thb></button><button class=ib id=clr style="color:var(--r)">🗑</button></header>
+<main>
+<section class="card hero" data-t=home><div class=badge>🔒 كل شيء على جهازك • بلا إنترنت • بلا إعلانات</div>
+<h2>صوّر مستمسكاتك، رتّبها، واحفظها بأمان</h2><p>حوّل صورك إلى PDF بالحجم الذي تريد، واحفظ هوياتك ووثائقك في مستودع مشفّر برمز سري.</p>
+<button class="btn bg" id=scan>📷 تصوير ومسح مستند (سكانر)</button><button class="btn bp" id=pick>🖼 اختيار صور من الاستوديو</button><button class="btn bv" onclick="tab('vault')">🔐 مستودع المستمسكات</button></section>
+<section class=grid data-t=home><div class=st><small>عدد الصور</small><b id=cnt>0</b></div><div class=st><small>الحجم الأصلي</small><b id=og>0 KB</b></div>
+<div class="st p"><small>نسبة التوفير</small><b id=sv>0%</b></div><div class="st g"><small>حجم الـ PDF المقدّر</small><b id=es>0 KB</b></div></section>
+<section class=card data-t=doc><h3>صفحات المستند والصور</h3><div class=row><button class="sm g" id=scan2>📷 مسح صفحة</button><button class="sm p" id=pick2>+ إضافة صور</button><button class=sm id=alpha>⇅ أبجدي</button><button class=sm id=rev>⇄ عكس</button><button class=sm id=rall>↻ تدوير الكل</button><button class="sm g" onclick="vsave()">🔐 حفظ في المستودع</button></div><div class=pages id=pl></div></section>
+<section class=card data-t=doc><h3>تخطيط وتنسيق صفحات الـ PDF</h3>
+<label>توزيع الصور في الصفحة:</label><select id=per><option value=1>صورة واحدة في كل صفحة (1×1)</option><option value=2>وجه وظهر البطاقة (صورتان)</option><option value=4>4 صور في الصفحة (2×2)</option></select>
+<label>مقاس الورق:</label><select id=sz><option value=a4>صفحة A4 قياسية للطباعة</option><option value=a3>صفحة A3</option></select>
+<label>الهوامش البيضاء:</label><div class=seg id=mar><button class="sm on" data-v=0>بدون</button><button class=sm data-v=6>6 مم</button><button class=sm data-v=14>14 مم</button></div>
+<label>اسم ملف الـ PDF النهائي:</label><input type=text id=nm><label>علامة مائية مائلة (اختياري - يدعم العربي):</label><input type=text id=wm placeholder="مثال: نسخة للمراجعة / سري">
+<label style="display:flex;gap:10px;align-items:center"><input type=checkbox id=num checked> ترقيم الصفحات تلقائياً</label></section>
+<section class=card data-t=doc><h3>ضغط الجودة والحجم المستهدف</h3><div style="display:flex;justify-content:space-between"><span class=chip id=ql>85%</span><small style="color:var(--m)">أصغر حجم (15%) ↔ دقة كاملة (100%)</small></div>
+<input type=range id=q min=15 max=100 value=85 style="margin:14px 0"><div class=seg id=qp><button class=sm data-v=100>Lossless 100%</button><button class="sm on" data-v=85>ممتاز 85%</button><button class=sm data-v=70>متوازن 70%</button><button class=sm data-v=45>اقتصادي 45%</button></div>
+<label>أقصى دقة أبعاد للصور:</label><select id=dim><option value=2560>دقة 2K عالية الوضوح (2560px)</option><option value=1920>Full HD (1920px)</option><option value=1280>خفيفة (1280px)</option></select>
+<label style="display:flex;gap:10px;align-items:center"><input type=checkbox id=cp> تحديد سقف أقصى لحجم الـ PDF</label>
+<div class=row style="margin-top:8px"><button class=sm data-c="500|1024">500KB</button><button class=sm data-c="1|1048576">1MB</button><button class=sm data-c="2|1048576">2MB</button><button class=sm data-c="5|1048576">5MB</button></div>
+<div class=seg><input type=number id=cv value=2 min=1><select id=cu><option value=1048576>MB</option><option value=1024>KB</option></select></div></section>
+<section class="card gen" data-t=doc><h3>جاهز لتوليد وحفظ ملف الـ PDF؟</h3><small>يتم دمج كل الصفحات بدقة عالية في ثوانٍ</small><button id=go>⬇ إنشاء وحفظ ملف PDF الآن</button></section>
+<section class=card data-t=vault><div id=vlock><h3>🔐 مستودع المستمسكات</h3><p id=vh style="color:var(--m);line-height:1.8;margin-bottom:10px"></p><input type=number id=pin class=pin inputmode=numeric placeholder="••••"><button class="btn bg" onclick="unlock()">فتح المستودع</button><small style="color:var(--m);display:block;margin-top:10px">مشفّر بـ AES-256 ومحفوظ على جهازك فقط. إذا نسيت الرمز فلا توجد طريقة لاسترجاعه.</small></div>
+<div id=vopen style="display:none"><h3>🔐 مستمسكاتي</h3><div class=row id=vc></div><div class=row><select id=vcs style="flex:1"></select><button class="sm p" onclick="$('vf').click()">+ إضافة صور</button><button class=sm onclick="vlock()">🔒 قفل</button></div><div id=vl></div></div></section></main>
+<nav><button data-n=home onclick="tab('home')">🏠<small>الرئيسية</small></button><button data-n=doc onclick="tab('doc')">📑<small>المستند</small></button><button class=fab onclick="openCam()">📷</button><button data-n=vault onclick="tab('vault')">🔐<small>المستودع</small></button></nav><div id=vm onclick="this.style.display='none'"><img id=vimg></div><input type=file id=vf accept="image/*" multiple hidden>
+<div id=cam><video id=v autoplay playsinline muted></video><div class=bar>
+<button class=sm onclick="closeCam()">✕ إغلاق</button><button class=sm onclick="zm(1)">1x</button><button class=sm onclick="zm(1.5)">1.5x</button><button class=sm onclick="zm(2)">2x</button><button class=sm id=tr>🔦</button><button class=sm id=md>📚 متعدد</button>
+<button class=shut id=shut></button><button class="sm g" id=dn onclick="closeCam()"></button></div></div>
+<input type=file id=f accept="image/*" multiple hidden>
+<script>
+const $=id=>document.getElementById(id),A=window.Android;let P=[],Q=85,MAR=0,multi=true,stream,tor=false,tm;
+const kb=n=>n>1048576?(n/1048576).toFixed(2)+' MB':Math.round(n/1024)+' KB';
+function th(d){document.documentElement.dataset.theme=d;try{localStorage.t=d}catch(e){}$('thb').textContent=d=='dark'?'☀️':'🌙'}
+th((()=>{try{return localStorage.t}catch(e){}})()||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('thb').onclick=()=>th(document.documentElement.dataset.theme=='dark'?'light':'dark');
+$('nm').value='DocKeeper_'+new Date().toISOString().slice(0,10)+'.pdf';
+async function addBlob(b,name){const bm=await createImageBitmap(b),k=Math.min(1,2600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);bm.close();
+const nb=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));P.push({name,orig:b.size,blob:nb,url:URL.createObjectURL(nb),w:c.width,h:c.height,rot:0})}
+$('f').onchange=async e=>{for(const x of e.target.files)await addBlob(x,x.name);e.target.value='';render()};
+$('pick').onclick=$('pick2').onclick=()=>$('f').click();
+function render(){$('cnt').textContent=P.length;$('og').textContent=kb(P.reduce((a,p)=>a+p.orig,0));
+$('pl').innerHTML=P.map((p,i)=>`<div class=pg><div class=top><span class=chip>#${i+1}</span><span class=sp></span><button class=sm onclick="mv(${i},-1)">→</button><button class=sm onclick="mv(${i},1)">←</button><button class=sm onclick="rot(${i})">↻</button><button class=sm style="color:var(--r)" onclick="del(${i})">✕</button></div><div class=th><img src="${p.url}" style="transform:rotate(${p.rot}deg)"></div><small>${p.name}</small><small>${kb(p.orig)} • ${p.w}×${p.h}</small></div>`).join('')||'<small style="color:var(--m)">لا توجد صفحات بعد</small>';est()}
+function mv(i,d){const j=i+d;if(j<0||j>=P.length)return;[P[i],P[j]]=[P[j],P[i]];render()}
+function rot(i){P[i].rot=(P[i].rot+90)%360;render()}function del(i){URL.revokeObjectURL(P[i].url);P.splice(i,1);render()}
+$('alpha').onclick=()=>{P.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));render()};
+$('rev').onclick=()=>{P.reverse();render()};$('rall').onclick=()=>{P.forEach(p=>p.rot=(p.rot+90)%360);render()};
+$('clr').onclick=()=>{if(P.length&&confirm('حذف كل الصفحات؟')){P=[];render()}};
+function seg(id,fn){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(+b.dataset.v)}}
+seg('mar',v=>{MAR=v});seg('qp',v=>{Q=v;$('q').value=v;$('ql').textContent=v+'%';est()});
+$('q').oninput=e=>{Q=+e.target.value;$('ql').textContent=Q+'%';[...$('qp').children].forEach(x=>x.classList.toggle('on',+x.dataset.v==Q));est()};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const[v,u]=b.dataset.c.split('|');$('cv').value=v;$('cu').value=u;$('cp').checked=true});
+['dim','wm'].forEach(i=>$(i).oninput=est);
+async function enc(p,side,q){const bm=await createImageBitmap(p.blob),r=p.rot%180,sw=r?bm.height:bm.width,sh=r?bm.width:bm.height,k=Math.min(1,side/Math.max(sw,sh)),c=document.createElement('canvas');
+c.width=Math.round(sw*k);c.height=Math.round(sh*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+x.translate(c.width/2,c.height/2);x.rotate(p.rot*Math.PI/180);const dw=r?c.height:c.width,dh=r?c.width:c.height;x.drawImage(bm,-dw/2,-dh/2,dw,dh);bm.close();x.setTransform(1,0,0,1,0,0);
+const wm=$('wm').value.trim();if(wm){x.globalAlpha=.18;x.fillStyle='#000';x.font='bold '+Math.round(c.width/10)+'px sans-serif';x.textAlign='center';x.translate(c.width/2,c.height/2);x.rotate(-Math.atan(c.height/c.width));x.fillText(wm,0,0);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1}
+const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));return{buf:new Uint8Array(await b.arrayBuffer()),w:c.width,h:c.height}}
+function est(){clearTimeout(tm);tm=setTimeout(async()=>{if(!P.length){$('es').textContent='0 KB';$('sv').textContent='0%';return}let s=0;for(const p of P)s+=(await enc(p,+$('dim').value,Q/100)).buf.length;
+const o=P.reduce((a,p)=>a+p.orig,0);$('es').textContent='~ '+kb(s);$('sv').textContent=Math.max(0,Math.round(100-s*100/o))+'%'},500)}
+function pdf(pages,per,pw,ph,m0,num){const parts=[],off={},E=new TextEncoder();let len=0,id=3;const add=x=>{const u=typeof x=='string'?E.encode(x):x;parts.push(u);len+=u.length},begin=n=>{off[n]=len;add(n+' 0 obj\n')};
+add('%PDF-1.4\n');begin(1);add('<</Type/Catalog/Pages 2 0 R>>\nendobj\n');begin(3);add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>\nendobj\n');let kids='';
+pages.forEach((imgs,pi)=>{let xo='',cs='';imgs.forEach((im,k)=>{const n=++id;begin(n);add(`<</Type/XObject/Subtype/Image/Width ${im.w}/Height ${im.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${im.buf.length}>>\nstream\n`);add(im.buf);add('\nendstream\nendobj\n');
+const cols=per==4?2:1,rows=per/cols,m=m0+(per>1?18:0),cw=(pw-2*m)/cols,chh=(ph-2*m)/rows,s=Math.min(cw/im.w,chh/im.h),w=im.w*s,h=im.h*s,x=m+(k%cols)*cw+(cw-w)/2,y=ph-m-(Math.floor(k/cols)+1)*chh+(chh-h)/2;
+xo+=`/I${k} ${n} 0 R `;cs+=`q ${w} 0 0 ${h} ${x} ${y} cm /I${k} Do Q\n`});
+if(num)cs+=`BT /F1 9 Tf ${pw/2-8} 18 Td (${pi+1}/${pages.length}) Tj ET\n`;
+const c=++id;begin(c);add(`<</Length ${cs.length}>>\nstream\n${cs}\nendstream\nendobj\n`);const pg=++id;begin(pg);
+add(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<<${xo}>>/Font<</F1 3 0 R>>>>/Contents ${c} 0 R>>\nendobj\n`);kids+=pg+' 0 R '});
+begin(2);add(`<</Type/Pages/Kids[${kids}]/Count ${pages.length}>>\nendobj\n`);const xr=len;let t=`xref\n0 ${id+1}\n0000000000 65535 f \n`;
+for(let i=1;i<=id;i++)t+=String(off[i]).padStart(10,'0')+' 00000 n \n';add(t+`trailer\n<</Size ${id+1}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
+$('go').onclick=async()=>{if(!P.length)return alert('أضف صفحات أولاً');const go=$('go');go.disabled=true;go.textContent='جارٍ الإنشاء…';
+try{let side=+$('dim').value,q=Q/100,imgs;const per=+$('per').value,a3=$('sz').value=='a3',pw=a3?842:595,ph=a3?1191:842,cap=$('cp').checked?+$('cv').value*+$('cu').value:0;
+for(;;){imgs=[];for(const p of P)imgs.push(await enc(p,side,q));const t=imgs.reduce((a,i)=>a+i.buf.length,0);if(!cap||t<=cap||(side<=500&&q<=.25))break;if(q>.45)q-=.12;else side=Math.round(side*.8)}
+const g=[];for(let i=0;i<imgs.length;i+=per)g.push(imgs.slice(i,i+per));const blob=pdf(g,per,pw,ph,MAR*2.835,$('num').checked);let name=$('nm').value||'Scan.pdf';if(!/\.pdf$/i.test(name))name+='.pdf';
+if(A){const r=new FileReader();r.onload=()=>A.save(name,r.result.split(',')[1]);r.readAsDataURL(blob)}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+}catch(e){alert('خطأ: '+e.message)}go.disabled=false;go.textContent='⬇ إنشاء وحفظ ملف PDF الآن'};
+function cn(){$('dn').textContent='تم ('+P.length+')'}
+async function openCam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:3840},height:{ideal:2160}}});$('v').srcObject=stream;$('cam').style.display='flex';cn()}catch(e){alert('تعذر فتح الكاميرا: '+e.message)}}
+$('scan').onclick=$('scan2').onclick=openCam;
+function closeCam(){stream&&stream.getTracks().forEach(t=>t.stop());$('cam').style.display='none';render()}
+function zm(z){stream.getVideoTracks()[0].applyConstraints({advanced:[{zoom:z}]}).catch(()=>{})}
+$('tr').onclick=()=>{tor=!tor;stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:tor}]}).catch(()=>{})};
+$('md').onclick=()=>{multi=!multi;$('md').textContent=multi?'📚 متعدد':'📄 مفرد'};
+$('shut').onclick=()=>{const v=$('v'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+c.toBlob(async b=>{await addBlob(b,'Scan_'+(P.length+1)+'.jpg');cn();if(!multi)closeCam()},'image/jpeg',.95)};
+render();
+const CATS=['هوية','جواز سفر','شهادة','عقد','فاتورة','أخرى'],T8=new TextEncoder();let KEY=null,VC='الكل',urls={},UID=0;
+$('vcs').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+const hx=u=>[...new Uint8Array(u)].map(b=>b.toString(16).padStart(2,'0')).join(''),uh=s=>new Uint8Array(s.match(/../g).map(h=>parseInt(h,16)));
+const idb=new Promise((r,j)=>{const q=indexedDB.open('dk',1);q.onupgradeneeded=()=>q.result.createObjectStore('v',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=j});
+async function st(m,f){const d=await idb;return new Promise((r,j)=>{const t=d.transaction('v',m),q=f(t.objectStore('v'));t.oncomplete=()=>r(q&&q.result);t.onerror=j})}
+async function dk(pin,salt){const k=await crypto.subtle.importKey('raw',T8.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(buf){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv,data:await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,buf)}}
+const unseal=r=>crypto.subtle.decrypt({name:'AES-GCM',iv:r.iv},KEY,r.data);
+async function unlock(){const pin=$('pin').value;if(pin.length<4)return alert('الرمز 4 أرقام على الأقل');
+try{if(!localStorage.vs){const salt=crypto.getRandomValues(new Uint8Array(16));KEY=await dk(pin,salt);const v=await seal(T8.encode('ok'));localStorage.vs=hx(salt);localStorage.vi=hx(v.iv);localStorage.vd=hx(v.data)}
+else{KEY=await dk(pin,uh(localStorage.vs));await unseal({iv:uh(localStorage.vi),data:uh(localStorage.vd)})}}catch(e){KEY=null;return alert('الرمز غير صحيح')}$('pin').value='';vrender()}
+async function vput(blob,name,cat){const r=await seal(await blob.arrayBuffer());await st('readwrite',s=>s.put({id:Date.now()*1000+(UID++%1000),name:name.replace(/\.\w+$/,'')||'مستمسك',cat,date:new Date().toLocaleDateString('ar'),iv:r.iv,data:r.data}))}
+async function vrender(){const L=!KEY;$('vlock').style.display=L?'block':'none';$('vopen').style.display=L?'none':'block';
+$('vh').textContent=localStorage.vs?'أدخل الرمز السري لفتح المستودع':'أنشئ رمزاً سرياً (4 أرقام أو أكثر) لحماية مستمسكاتك';if(L)return;A&&A.secure(true);
+const all=await st('readonly',s=>s.getAll()),list=all.filter(r=>VC=='الكل'||r.cat==VC).sort((a,b)=>b.id-a.id);
+$('vc').innerHTML=['الكل',...CATS].map(c=>`<button class="sm${c==VC?' on':''}" onclick="VC='${c}';vrender()">${c}</button>`).join('');let h='';
+for(const r of list){if(!urls[r.id])urls[r.id]=URL.createObjectURL(new Blob([await unseal(r)],{type:'image/jpeg'}));
+h+=`<div class=pg><img class=vi src="${urls[r.id]}" onclick="vview(${r.id})"><b>${r.name}</b><small>${r.cat} • ${r.date}</small><div class=row style="margin:8px 0 0"><button class=sm onclick="vto(${r.id})">➕ للمستند</button><button class=sm style="color:var(--r)" onclick="vdel(${r.id})">🗑</button></div></div>`}
+$('vl').innerHTML=h||'<small style="color:var(--m)">لا توجد مستمسكات في هذا القسم</small>'}
+function vview(id){$('vimg').src=urls[id];$('vm').style.display='flex'}
+async function vto(id){const r=await st('readonly',s=>s.get(id));await addBlob(new Blob([await unseal(r)],{type:'image/jpeg'}),r.name+'.jpg');tab('doc');render()}
+async function vdel(id){if(!confirm('حذف هذا المستمسك نهائياً؟'))return;await st('readwrite',s=>s.delete(id));URL.revokeObjectURL(urls[id]);delete urls[id];vrender()}
+function vlock(){KEY=null;Object.values(urls).forEach(u=>URL.revokeObjectURL(u));urls={};A&&A.secure(false);vrender()}
+async function vsave(){if(!P.length)return alert('أضف صفحات أولاً');if(!KEY){tab('vault');return alert('افتح المستودع أولاً ثم ارجع واضغط حفظ')}
+const w=$('wm').value;$('wm').value='';try{for(const p of P){const e=await enc(p,2600,.9);await vput(new Blob([e.buf],{type:'image/jpeg'}),p.name,$('vcs').value)}}finally{$('wm').value=w}alert('تم حفظ '+P.length+' صفحة في المستودع (مشفّرة AES-256)')}
+$('vf').onchange=async e=>{if(!KEY)return;for(const x of e.target.files){await addBlob(x,x.name);const p=P.pop();URL.revokeObjectURL(p.url);await vput(p.blob,p.name,$('vcs').value)}e.target.value='';vrender()};
+function tab(t){document.body.dataset.tab=t;document.querySelectorAll('nav [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n==t));if(t=='vault')vrender();else A&&A.secure(false);scrollTo(0,0)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&KEY)vlock()});tab('home');
+</script></body></html>
