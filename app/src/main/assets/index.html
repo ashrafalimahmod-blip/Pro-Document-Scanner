@@ -1,6 +1,6 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DocKeeper</title><style>
-:root{--bg:#fffaf3;--c:#fff;--t:#1f2430;--m:#7a7468;--b:#eadfcf;--g:#0e7490;--gs:#ecfeff;--p:#d97706;--ps:#fff4e0;--r:#e11d48}
-[data-theme=dark]{--bg:#14110f;--c:#201b17;--t:#f5ede0;--m:#b3a590;--b:#33291f;--g:#22d3ee;--gs:#0b2a30;--p:#f59e0b;--ps:#33250f;--r:#fb7185}
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pro Document Scanner</title><style>
+:root{--bg:#f3f6f9;--c:#fff;--t:#1f2937;--m:#667085;--b:#e1e8ef;--g:#2f8f83;--gs:#e6f4f1;--p:#3b7ea1;--ps:#e7f0f6;--r:#d6455d}
+[data-theme=dark]{--bg:#12171c;--c:#1a2128;--t:#e6ebf0;--m:#93a1ae;--b:#27323c;--g:#5cc2b3;--gs:#16312e;--p:#6aaed1;--ps:#1b2c38;--r:#f0788b}
 *{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}
 body{background:var(--bg);color:var(--t);padding-bottom:40px}
 header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--c);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5}
@@ -12,7 +12,7 @@ main{padding:14px;display:grid;gap:14px}.card{background:var(--c);border:1px sol
 .badge{background:var(--gs);color:var(--g);border:1px solid var(--g);border-radius:12px;padding:8px;font-size:13px;font-weight:700}
 .hero h2{margin:16px 0 8px;font-size:21px;line-height:1.5}.hero p{color:var(--m);font-size:14px;line-height:1.7}
 .btn{display:block;width:100%;border:0;border-radius:12px;padding:16px;font-size:16px;font-weight:700;color:#fff;margin-top:12px}
-.bg{background:linear-gradient(90deg,#d97706,#ef4444)}.bp{background:var(--p)}
+.bg{background:linear-gradient(135deg,#3b7ea1,#2f8f83)}.bp{background:var(--p)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .st{border:1px solid var(--b);border-radius:12px;padding:14px;text-align:center;background:var(--c)}
 .st small{color:var(--m)}.st b{display:block;font-size:24px;margin-top:6px}
@@ -29,20 +29,23 @@ label{display:block;margin:14px 0 6px;font-weight:700;font-size:14px}
 select,input[type=text],input[type=number]{width:100%;padding:14px;border-radius:16px;border:1px solid var(--b);background:var(--bg);color:var(--t);font-size:15px}
 .seg{display:flex;gap:8px}.seg button{flex:1}.on{outline:2px solid var(--p);background:var(--ps)!important}
 input[type=range]{width:100%;accent-color:var(--p)}
-.gen{background:linear-gradient(120deg,#d97706,#be123c);color:#fff;text-align:center}
+.gen{background:linear-gradient(135deg,#3b7ea1,#2f8f83);color:#fff;text-align:center}
 .gen button{background:#fff;color:#111;border:0;border-radius:12px;padding:18px;width:100%;font-size:17px;font-weight:800;margin-top:14px}
 #cam{position:fixed;inset:0;background:#000;z-index:20;display:none;flex-direction:column}
 #cam video{flex:1;min-height:0;width:100%;object-fit:contain}
 #cam .bar{display:flex;justify-content:space-around;align-items:center;padding:12px;background:#0b1220;gap:6px;flex-wrap:wrap}
-.shut{width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:#f59e0b}
+.shut{width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:#2f8f83}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;background:var(--c);border-top:1px solid var(--b);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:9}
 nav button{background:none;border:0;color:var(--m);font-size:20px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 14px;border-radius:12px}nav small{font-size:11px}nav .on{color:var(--p);background:var(--ps)}
-nav .fab{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;justify-content:center;margin-top:-28px;box-shadow:0 8px 20px #f59e0b66}
+nav .fab{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#3b7ea1,#2f8f83);color:#fff;justify-content:center;margin-top:-28px;box-shadow:0 8px 20px #3b7ea155}
 main>[data-t]{display:none}body[data-tab=home] main>[data-t=home],body[data-tab=doc] main>[data-t=doc],body[data-tab=vault] main>[data-t=vault]{display:block}body[data-tab=home] main>.grid[data-t=home]{display:grid}
 body{padding-bottom:110px}.vi{width:100%;height:120px;object-fit:cover;border-radius:10px;margin-bottom:6px}#vm{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:30}#vm img{max-width:95%;max-height:95%}
 #vl{display:grid;grid-template-columns:1fr 1fr;gap:10px}#vl .pg{min-width:0}.btn.bv{background:var(--c);color:var(--t);border:2px solid var(--p)}.pin{text-align:center;letter-spacing:8px;font-size:22px}
+#vb{flex:1;min-height:0;position:relative}#vb video,#vb canvas{position:absolute;inset:0;width:100%;height:100%}#vb video{object-fit:contain}
+#hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#000a;color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;white-space:nowrap}
+[data-theme=dark] .sm.p,[data-theme=dark] .bp{color:#0b1a22}[data-theme=dark] .sm.g{color:#06201c}*{-webkit-tap-highlight-color:transparent}
 </style></head><body>
-<header><img src="logo.png"><div><h1>DocKeeper</h1><small>ماسح ومستودع المستمسكات</small></div><span class=chip>🔒 مشفّر</span><span class=sp></span><button class=ib id=thb></button><button class=ib id=clr style="color:var(--r)">🗑</button></header>
+<header><img src="logo.png"><div><h1>Pro Document Scanner</h1><small>ماسح المستندات ومستودع المستمسكات</small></div><span class=chip>🔒 مشفّر</span><span class=sp></span><button class=ib id=thb></button><button class=ib id=clr style="color:var(--r)">🗑</button></header>
 <main>
 <section class="card hero" data-t=home><div class=badge>🔒 كل شيء على جهازك • بلا إنترنت • بلا إعلانات</div>
 <h2>صوّر مستمسكاتك، رتّبها، واحفظها بأمان</h2><p>حوّل صورك إلى PDF بالحجم الذي تريد، واحفظ هوياتك ووثائقك في مستودع مشفّر برمز سري.</p>
@@ -66,9 +69,9 @@ body{padding-bottom:110px}.vi{width:100%;height:120px;object-fit:cover;border-ra
 <section class=card data-t=vault><div id=vlock><h3>🔐 مستودع المستمسكات</h3><p id=vh style="color:var(--m);line-height:1.8;margin-bottom:10px"></p><input type=number id=pin class=pin inputmode=numeric placeholder="••••"><button class="btn bg" onclick="unlock()">فتح المستودع</button><small style="color:var(--m);display:block;margin-top:10px">مشفّر بـ AES-256 ومحفوظ على جهازك فقط. إذا نسيت الرمز فلا توجد طريقة لاسترجاعه.</small></div>
 <div id=vopen style="display:none"><h3>🔐 مستمسكاتي</h3><div class=row id=vc></div><div class=row><select id=vcs style="flex:1"></select><button class="sm p" onclick="$('vf').click()">+ إضافة صور</button><button class=sm onclick="vlock()">🔒 قفل</button></div><div id=vl></div></div></section></main>
 <nav><button data-n=home onclick="tab('home')">🏠<small>الرئيسية</small></button><button data-n=doc onclick="tab('doc')">📑<small>المستند</small></button><button class=fab onclick="openCam()">📷</button><button data-n=vault onclick="tab('vault')">🔐<small>المستودع</small></button></nav><div id=vm onclick="this.style.display='none'"><img id=vimg></div><input type=file id=vf accept="image/*" multiple hidden>
-<div id=cam><video id=v autoplay playsinline muted></video><div class=bar>
+<div id=cam><div id=vb><video id=v autoplay playsinline muted></video><canvas id=ov></canvas><div id=hint>وجّه الكاميرا نحو المستند</div></div><div class=bar>
 <button class=sm onclick="closeCam()">✕ إغلاق</button><button class=sm onclick="zm(1)">1x</button><button class=sm onclick="zm(1.5)">1.5x</button><button class=sm onclick="zm(2)">2x</button><button class=sm id=tr>🔦</button><button class=sm id=md>📚 متعدد</button>
-<button class=shut id=shut></button><button class="sm g" id=dn onclick="closeCam()"></button></div></div>
+<button class=sm id=au>⚡ تلقائي: مفعّل</button><button class=shut id=shut></button><button class="sm g" id=dn onclick="closeCam()"></button></div></div>
 <input type=file id=f accept="image/*" multiple hidden>
 <script>
 const $=id=>document.getElementById(id),A=window.Android;let P=[],Q=85,MAR=0,multi=true,stream,tor=false,tm;
@@ -76,14 +79,14 @@ const kb=n=>n>1048576?(n/1048576).toFixed(2)+' MB':Math.round(n/1024)+' KB';
 function th(d){document.documentElement.dataset.theme=d;try{localStorage.t=d}catch(e){}$('thb').textContent=d=='dark'?'☀️':'🌙'}
 th((()=>{try{return localStorage.t}catch(e){}})()||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 $('thb').onclick=()=>th(document.documentElement.dataset.theme=='dark'?'light':'dark');
-$('nm').value='DocKeeper_'+new Date().toISOString().slice(0,10)+'.pdf';
-async function addBlob(b,name){const bm=await createImageBitmap(b),k=Math.min(1,2600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
-c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);bm.close();
-const nb=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));P.push({name,orig:b.size,blob:nb,url:URL.createObjectURL(nb),w:c.width,h:c.height,rot:0})}
+$('nm').value='ProScan_'+new Date().toISOString().slice(0,10)+'.pdf';
+async function addBlob(b,name){const bm=await dec(b),k=Math.min(1,2600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);bm.close&&bm.close();
+const nb=await tb(c,.92);P.push({name,orig:b.size,blob:nb,url:URL.createObjectURL(nb),w:c.width,h:c.height,rot:0})}
 $('f').onchange=async e=>{for(const x of e.target.files)await addBlob(x,x.name);e.target.value='';render()};
 $('pick').onclick=$('pick2').onclick=()=>$('f').click();
 function render(){$('cnt').textContent=P.length;$('og').textContent=kb(P.reduce((a,p)=>a+p.orig,0));
-$('pl').innerHTML=P.map((p,i)=>`<div class=pg><div class=top><span class=chip>#${i+1}</span><span class=sp></span><button class=sm onclick="mv(${i},-1)">→</button><button class=sm onclick="mv(${i},1)">←</button><button class=sm onclick="rot(${i})">↻</button><button class=sm style="color:var(--r)" onclick="del(${i})">✕</button></div><div class=th><img src="${p.url}" style="transform:rotate(${p.rot}deg)"></div><small>${p.name}</small><small>${kb(p.orig)} • ${p.w}×${p.h}</small></div>`).join('')||'<small style="color:var(--m)">لا توجد صفحات بعد</small>';est()}
+$('pl').innerHTML=P.map((p,i)=>`<div class=pg><div class=top><span class=chip>#${i+1}</span><span class=sp></span><button class=sm onclick="mv(${i},-1)">→</button><button class=sm onclick="mv(${i},1)">←</button><button class=sm onclick="rot(${i})">↻</button><button class=sm onclick="acrop(${i})">✂</button><button class=sm style="color:var(--r)" onclick="del(${i})">✕</button></div><div class=th><img src="${p.url}" style="transform:rotate(${p.rot}deg)"></div><small>${p.name}</small><small>${kb(p.orig)} • ${p.w}×${p.h}</small></div>`).join('')||'<small style="color:var(--m)">لا توجد صفحات بعد</small>';est()}
 function mv(i,d){const j=i+d;if(j<0||j>=P.length)return;[P[i],P[j]]=[P[j],P[i]];render()}
 function rot(i){P[i].rot=(P[i].rot+90)%360;render()}function del(i){URL.revokeObjectURL(P[i].url);P.splice(i,1);render()}
 $('alpha').onclick=()=>{P.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));render()};
@@ -94,11 +97,11 @@ seg('mar',v=>{MAR=v});seg('qp',v=>{Q=v;$('q').value=v;$('ql').textContent=v+'%';
 $('q').oninput=e=>{Q=+e.target.value;$('ql').textContent=Q+'%';[...$('qp').children].forEach(x=>x.classList.toggle('on',+x.dataset.v==Q));est()};
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const[v,u]=b.dataset.c.split('|');$('cv').value=v;$('cu').value=u;$('cp').checked=true});
 ['dim','wm'].forEach(i=>$(i).oninput=est);
-async function enc(p,side,q){const bm=await createImageBitmap(p.blob),r=p.rot%180,sw=r?bm.height:bm.width,sh=r?bm.width:bm.height,k=Math.min(1,side/Math.max(sw,sh)),c=document.createElement('canvas');
+async function enc(p,side,q){const bm=await dec(p.blob),r=p.rot%180,sw=r?bm.height:bm.width,sh=r?bm.width:bm.height,k=Math.min(1,side/Math.max(sw,sh)),c=document.createElement('canvas');
 c.width=Math.round(sw*k);c.height=Math.round(sh*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
-x.translate(c.width/2,c.height/2);x.rotate(p.rot*Math.PI/180);const dw=r?c.height:c.width,dh=r?c.width:c.height;x.drawImage(bm,-dw/2,-dh/2,dw,dh);bm.close();x.setTransform(1,0,0,1,0,0);
+x.translate(c.width/2,c.height/2);x.rotate(p.rot*Math.PI/180);const dw=r?c.height:c.width,dh=r?c.width:c.height;x.drawImage(bm,-dw/2,-dh/2,dw,dh);bm.close&&bm.close();x.setTransform(1,0,0,1,0,0);
 const wm=$('wm').value.trim();if(wm){x.globalAlpha=.18;x.fillStyle='#000';x.font='bold '+Math.round(c.width/10)+'px sans-serif';x.textAlign='center';x.translate(c.width/2,c.height/2);x.rotate(-Math.atan(c.height/c.width));x.fillText(wm,0,0);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1}
-const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));return{buf:new Uint8Array(await b.arrayBuffer()),w:c.width,h:c.height}}
+const b=await tb(c,q);return{buf:new Uint8Array(await b.arrayBuffer()),w:c.width,h:c.height}}
 function est(){clearTimeout(tm);tm=setTimeout(async()=>{if(!P.length){$('es').textContent='0 KB';$('sv').textContent='0%';return}let s=0;for(const p of P)s+=(await enc(p,+$('dim').value,Q/100)).buf.length;
 const o=P.reduce((a,p)=>a+p.orig,0);$('es').textContent='~ '+kb(s);$('sv').textContent=Math.max(0,Math.round(100-s*100/o))+'%'},500)}
 function pdf(pages,per,pw,ph,m0,num){const parts=[],off={},E=new TextEncoder();let len=0,id=3;const add=x=>{const u=typeof x=='string'?E.encode(x):x;parts.push(u);len+=u.length},begin=n=>{off[n]=len;add(n+' 0 obj\n')};
@@ -113,7 +116,7 @@ begin(2);add(`<</Type/Pages/Kids[${kids}]/Count ${pages.length}>>\nendobj\n`);co
 for(let i=1;i<=id;i++)t+=String(off[i]).padStart(10,'0')+' 00000 n \n';add(t+`trailer\n<</Size ${id+1}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
 $('go').onclick=async()=>{if(!P.length)return alert('أضف صفحات أولاً');const go=$('go');go.disabled=true;go.textContent='جارٍ الإنشاء…';
 try{let side=+$('dim').value,q=Q/100,imgs;const per=+$('per').value,a3=$('sz').value=='a3',pw=a3?842:595,ph=a3?1191:842,cap=$('cp').checked?+$('cv').value*+$('cu').value:0;
-for(;;){imgs=[];for(const p of P)imgs.push(await enc(p,side,q));const t=imgs.reduce((a,i)=>a+i.buf.length,0);if(!cap||t<=cap||(side<=500&&q<=.25))break;if(q>.45)q-=.12;else side=Math.round(side*.8)}
+for(;;){imgs=[];for(const p of P)imgs.push(await enc(p,side,q));const t=imgs.reduce((a,i)=>a+i.buf.length,0);if(!cap||t<=cap)break;if(q>.3)q=Math.max(.3,q-.12);else if(side>600)side=Math.round(side*.8);else{toast('تعذر بلوغ السقف المطلوب، تم أقصى ضغط ممكن');break}}
 const g=[];for(let i=0;i<imgs.length;i+=per)g.push(imgs.slice(i,i+per));const blob=pdf(g,per,pw,ph,MAR*2.835,$('num').checked);let name=$('nm').value||'Scan.pdf';if(!/\.pdf$/i.test(name))name+='.pdf';
 if(A){const r=new FileReader();r.onload=()=>A.save(name,r.result.split(',')[1]);r.readAsDataURL(blob)}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
 }catch(e){alert('خطأ: '+e.message)}go.disabled=false;go.textContent='⬇ إنشاء وحفظ ملف PDF الآن'};
@@ -154,5 +157,48 @@ async function vsave(){if(!P.length)return alert('أضف صفحات أولاً')
 const w=$('wm').value;$('wm').value='';try{for(const p of P){const e=await enc(p,2600,.9);await vput(new Blob([e.buf],{type:'image/jpeg'}),p.name,$('vcs').value)}}finally{$('wm').value=w}alert('تم حفظ '+P.length+' صفحة في المستودع (مشفّرة AES-256)')}
 $('vf').onchange=async e=>{if(!KEY)return;for(const x of e.target.files){await addBlob(x,x.name);const p=P.pop();URL.revokeObjectURL(p.url);await vput(p.blob,p.name,$('vcs').value)}e.target.value='';vrender()};
 function tab(t){document.body.dataset.tab=t;document.querySelectorAll('nav [data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n==t));if(t=='vault')vrender();else A&&A.secure(false);scrollTo(0,0)}
+
+alert=m=>toast(m);
+function toast(m){let t=$('ts');if(!t){t=document.createElement('div');t.id='ts';t.style.cssText='position:fixed;left:12px;right:12px;bottom:96px;background:#1f2937;color:#fff;padding:12px 16px;border-radius:12px;z-index:50;text-align:center;font-size:14px';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3800)}
+function dec(b){return(window.createImageBitmap?createImageBitmap(b):Promise.reject()).catch(()=>new Promise((ok,no)=>{const u=URL.createObjectURL(b),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>no(new Error('تعذر قراءة الصورة'));i.src=u}))}
+const tb=(c,q)=>new Promise(r=>c.toBlob(b=>{if(b)return r(b);const s=atob(c.toDataURL('image/jpeg',q).split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);r(new Blob([u],{type:'image/jpeg'}))},'image/jpeg',q));
+function detect(g,w,h){const hist=new Array(256).fill(0);for(const v of g)hist[v]++;const tot=g.length;let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];
+let sb=0,wb=0,best=0,t=128;for(let i=0;i<256;i++){wb+=hist[i];if(!wb)continue;const wf=tot-wb;if(!wf)break;sb+=i*hist[i];const mb=sb/wb,mf=(sum-sb)/wf,v=wb*wf*(mb-mf)*(mb-mf);if(v>best){best=v;t=i}}
+const px=[0,0,0,0,0,0,0,0],sc=[1e9,-1e9,-1e9,1e9];let cnt=0;
+for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){let ok=true;for(let dy=-2;dy<=2&&ok;dy++)for(let dx=-2;dx<=2;dx++)if(g[(y+dy)*w+x+dx]<=t){ok=false;break}
+if(!ok)continue;cnt++;const a=x+y,d=x-y;
+if(a<sc[0]){sc[0]=a;px[0]=x-2;px[1]=y-2}if(d>sc[1]){sc[1]=d;px[2]=x+2;px[3]=y-2}if(a>sc[2]){sc[2]=a;px[4]=x+2;px[5]=y+2}if(d<sc[3]){sc[3]=d;px[6]=x-2;px[7]=y+2}}
+if(cnt<w*h*.12)return null;let ar=0;for(let i=0;i<4;i++){const j=(i+1)%4;ar+=px[2*i]*px[2*j+1]-px[2*j]*px[2*i+1]}ar=Math.abs(ar)/2;if(ar<w*h*.15||ar>w*h*.97)return null;
+return px.map((v,i)=>Math.min(Math.max(v+.5,0),i%2?h:w)/(i%2?h:w))}
+function gray(src,sw,sh){const gw=96,gh=Math.max(8,Math.round(gw*sh/sw)),c=document.createElement('canvas');c.width=gw;c.height=gh;const x=c.getContext('2d');x.drawImage(src,0,0,gw,gh);const d=x.getImageData(0,0,gw,gh).data,g=new Uint8Array(gw*gh);for(let i=0;i<g.length;i++)g[i]=(d[4*i]*3+d[4*i+1]*6+d[4*i+2])/10;return[g,gw,gh]}
+function detC(c){return detect(...gray(c,c.width,c.height))}
+function warp(src,q){const W=src.width,H=src.height,p=q.map((v,i)=>v*(i%2?H:W)),dist=(a,b)=>Math.hypot(p[2*a]-p[2*b],p[2*a+1]-p[2*b+1]);
+let ow=Math.max(dist(0,1),dist(3,2)),oh=Math.max(dist(0,3),dist(1,2));const k=Math.min(1,2200/Math.max(ow,oh));ow=Math.max(50,Math.round(ow*k));oh=Math.max(50,Math.round(oh*k));
+const[x0,y0,x1,y1,x2,y2,x3,y3]=p,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3;let g=0,h=0;
+if(dx3||dy3){const den=dx1*dy2-dy1*dx2;g=(dx3*dy2-dy3*dx2)/den;h=(dx1*dy3-dy1*dx3)/den}
+const a=x1-x0+g*x1,b=x3-x0+h*x3,c=x0,d=y1-y0+g*y1,e=y3-y0+h*y3,f=y0,sx=src.getContext('2d').getImageData(0,0,W,H).data,out=document.createElement('canvas');out.width=ow;out.height=oh;
+const oc=out.getContext('2d'),oi=oc.createImageData(ow,oh),od=oi.data;
+for(let j=0;j<oh;j++){const v=j/oh;for(let i=0;i<ow;i++){const u=i/ow,z=g*u+h*v+1,X=(a*u+b*v+c)/z,Y=(d*u+e*v+f)/z,xi=Math.min(W-2,Math.max(0,X|0)),yi=Math.min(H-2,Math.max(0,Y|0)),fx=X-xi,fy=Y-yi,o=(yi*W+xi)*4,o2=o+W*4,r=(j*ow+i)*4;
+for(let ch=0;ch<3;ch++)od[r+ch]=(sx[o+ch]*(1-fx)+sx[o+4+ch]*fx)*(1-fy)+(sx[o2+ch]*(1-fx)+sx[o2+4+ch]*fx)*fy;od[r+3]=255}}
+oc.putImageData(oi,0,0);return out}
+async function acrop(i){try{const p=P[i],bm=await dec(p.blob),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);bm.close&&bm.close();
+const q=detC(c);if(!q)return toast('لم أجد حواف واضحة للورقة');const o=warp(c,q),b=await tb(o,.92);URL.revokeObjectURL(p.url);Object.assign(p,{blob:b,url:URL.createObjectURL(b),w:o.width,h:o.height});render();toast('تم قص الورقة ✓')}catch(e){toast('خطأ: '+e.message)}}
+$('f').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;toast('جارٍ إضافة '+fs.length+' صورة…');let n=0;for(const x of fs){try{await addBlob(x,x.name);n++}catch(er){toast('تعذرت صورة: '+er.message)}}render();if(n)toast('تمت إضافة '+n+' صورة ✓')};
+$('vf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!KEY||!fs.length)return;toast('جارٍ الحفظ المشفّر…');let n=0;for(const x of fs){try{await addBlob(x,x.name);const p=P.pop();URL.revokeObjectURL(p.url);await vput(p.blob,p.name,$('vcs').value);n++}catch(er){toast('تعذر الحفظ: '+er.message)}}await vrender();if(n)toast('تم حفظ '+n+' مستمسك ✓')};
+let au=true,vq=null,capQ=null,needMove=false,stab=0,lastCap=0,busyC=false,iv=null;
+function draw(q){const o=$('ov'),r=o.getBoundingClientRect(),W=Math.round(r.width),H=Math.round(r.height);if(o.width!=W||o.height!=H){o.width=W;o.height=H}const x=o.getContext('2d');x.clearRect(0,0,W,H);if(!q)return;
+const v=$('v'),sc=Math.min(W/v.videoWidth,H/v.videoHeight),dw=v.videoWidth*sc,dh=v.videoHeight*sc,ox=(W-dw)/2,oy=(H-dh)/2;
+x.beginPath();for(let i=0;i<4;i++){const X=ox+q[2*i]*dw,Y=oy+q[2*i+1]*dh;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.closePath();x.fillStyle='rgba(52,211,153,.22)';x.fill();x.lineWidth=4;x.strokeStyle='#34d399';x.stroke();
+x.fillStyle='#34d399';for(let i=0;i<4;i++){x.beginPath();x.arc(ox+q[2*i]*dw,oy+q[2*i+1]*dh,9,0,7);x.fill()}}
+function loop(){const v=$('v');if(!v.videoWidth)return;const q=detect(...gray(v,v.videoWidth,v.videoHeight));draw(q);
+if(needMove&&(!q||q.some((n,i)=>Math.abs(n-capQ[i])>.08)))needMove=false;
+stab=(q&&vq&&q.every((n,i)=>Math.abs(n-vq[i])<.03))?stab+1:0;vq=q;
+$('hint').textContent=q?(au?'ثبّت يدك… سيلتقط تلقائياً':'تم تحديد المستند'):'وجّه الكاميرا نحو المستند';
+if(au&&q&&stab>=8&&!busyC&&!needMove&&Date.now()-lastCap>2500)shoot()}
+async function shoot(){if(busyC)return;busyC=true;try{const v=$('v'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+const q=detC(c),b=await tb(q?warp(c,q):c,.93);await addBlob(b,'Scan_'+(P.length+1)+'.jpg');cn();toast(q?'تم الالتقاط وقص الورقة ✓':'تم الالتقاط (بدون قص)');lastCap=Date.now();stab=0;capQ=vq;needMove=!!vq;if(!multi)closeCam()}catch(e){toast('خطأ: '+e.message)}busyC=false}
+async function openCam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:3840},height:{ideal:2160}}});$('v').srcObject=stream;$('cam').style.display='flex';cn();vq=null;stab=0;needMove=false;iv=setInterval(loop,130)}catch(e){toast('تعذر فتح الكاميرا: '+e.message)}}
+function closeCam(){clearInterval(iv);stream&&stream.getTracks().forEach(t=>t.stop());$('cam').style.display='none';render()}
+$('scan').onclick=$('scan2').onclick=openCam;$('shut').onclick=shoot;$('au').onclick=()=>{au=!au;$('au').textContent=au?'⚡ تلقائي: مفعّل':'⚡ تلقائي: متوقف'};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&KEY)vlock()});tab('home');
 </script></body></html>
